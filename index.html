@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mezarp</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ACCESO -->
+  <div id="auth-screen" class="screen">
+    <div class="card">
+      <div class="brand">
+        <span class="badge-beta">MEZARP · LITE</span>
+        <h1>Mezarp</h1>
+        <p>Mensajería directa, rápida y de bajo consumo</p>
+      </div>
+
+      <form id="auth-form">
+        <input type="text" id="auth-nickname" placeholder="Tu apodo (al crear cuenta)" autocomplete="nickname">
+        <input type="email" id="auth-email" placeholder="Correo electrónico" required autocomplete="email">
+        <input type="password" id="auth-password" placeholder="Contraseña (mín. 6 caracteres)" required autocomplete="current-password">
+
+        <div class="auth-buttons">
+          <button type="submit" id="btn-login">Entrar</button>
+          <button type="button" id="btn-register" class="btn-secondary">Crear cuenta</button>
+        </div>
+      </form>
+
+      <p id="auth-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- PANTALLA PRINCIPAL -->
+  <div id="chat-screen" class="screen hidden">
+    <!-- BARRA LATERAL / CHATS -->
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="profile-info">
+          <div class="avatar" id="my-avatar">M</div>
+          <div class="profile-text">
+            <strong id="current-user-name">Usuario</strong>
+            <span id="current-user-email">Cargando...</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-toggle-lite" class="icon-btn lite-on" type="button" title="Alternar Modo Lite / Full">Lite</button>
+          <button id="btn-edit-nick" class="icon-btn" type="button" title="Editar mi apodo">Apodo</button>
+          <button id="btn-logout" class="icon-btn danger" type="button" title="Cerrar sesión">Salir</button>
+        </div>
+      </header>
+
+      <form id="nickname-form" class="nickname-form hidden">
+        <input type="text" id="new-nickname-input" placeholder="Tu nuevo apodo..." maxlength="24" required>
+        <button type="submit" class="btn-mini">Guardar</button>
+        <button type="button" id="btn-cancel-nick" class="btn-mini btn-secondary">×</button>
+      </form>
+
+      <div class="search-box">
+        <input type="search" id="search-chats" placeholder="Buscar chat, apodo o correo...">
+      </div>
+
+      <div class="new-chat-section">
+        <input type="email" id="target-email" placeholder="Correo de usuario para nuevo chat...">
+        <button id="btn-start-chat" type="button" title="Iniciar chat">+</button>
+      </div>
+      <div id="users-suggestions" class="suggestions hidden"></div>
+      <p id="chat-error" class="error-sm"></p>
+
+      <div class="section-tabs">
+        <button id="tab-active-chats" class="tab-btn active" type="button">Chats</button>
+        <button id="tab-archived-chats" class="tab-btn" type="button">Archivados</button>
+      </div>
+
+      <div class="chats-list" id="chats-list">
+        <p class="empty-hint">Aún no tienes conversaciones.</p>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CHAT -->
+    <main class="chat-main" id="chat-main">
+      <header class="chat-main-header">
+        <button id="btn-back-chats" class="back-btn" type="button" aria-label="Volver a chats">←</button>
+
+        <div class="active-user-info hidden" id="active-user-box">
+          <div class="avatar secondary" id="target-avatar">U</div>
+          <div class="active-user-meta">
+            <h3 id="active-chat-title">Selecciona un chat</h3>
+            <span class="status-text" id="active-chat-status">Lite activo · ahorro máximo</span>
+          </div>
+          <div class="chat-header-actions">
+            <button id="btn-contact-nick" class="icon-btn" type="button" title="Poner apodo a este contacto">Alias</button>
+            <button id="btn-archive-chat" class="icon-btn" type="button" title="Archivar o desarchivar chat">Archivar</button>
+          </div>
+        </div>
+
+        <p id="no-chat-selected-title" class="muted-title">Selecciona o inicia una conversación</p>
+      </header>
+
+      <form id="contact-alias-form" class="nickname-form hidden">
+        <input type="text" id="contact-alias-input" placeholder="Apodo para este contacto (vacío para quitar)..." maxlength="28">
+        <button type="submit" class="btn-mini">Aplicar</button>
+        <button type="button" id="btn-cancel-alias" class="btn-mini btn-secondary">×</button>
+      </form>
+
+      <div class="messages-container" id="messages-container">
+        <div class="empty-state">
+          <p>Elige un chat de la lista o escribe un correo para comenzar.</p>
+        </div>
+      </div>
+
+      <div id="edit-message-bar" class="edit-bar hidden">
+        <span id="edit-message-preview">Editando mensaje...</span>
+        <button id="btn-cancel-edit" class="btn-mini btn-secondary" type="button">Cancelar</button>
+      </div>
+
+      <form id="message-form" class="message-form hidden">
+        <button id="btn-audio-record" class="audio-btn hidden" type="button" title="Grabar audio (solo modo Full)">🎤</button>
+        <input type="text" id="message-input" placeholder="Escribe un mensaje..." autocomplete="off">
+        <button type="submit" class="send-btn" title="Enviar mensaje">
+          <span>Enviar</span>
+          <svg class="send-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
